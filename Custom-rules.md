@@ -18,3 +18,19 @@ npairs.add_rules {
     end)
 }
 ```
+
+## Expand pair only on enter key
+
+```lua
+
+npairs.add_rules {
+    Rule('{', '}')
+        :end_wise(function() return true end),
+
+    Rule('(', ')')
+        :end_wise(function() return true end),
+
+    Rule('[', ']')
+        :end_wise(function() return true end),
+}
+```
