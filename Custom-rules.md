@@ -28,6 +28,7 @@ npairs.add_rules {
 ## Expand pair only on enter key
 
 ```lua
+npairs.clear_rules()
 
 npairs.add_rules {
     Rule('{', '}')
