@@ -17,7 +17,7 @@ npairs.add_rules {
     :with_pair(function (opts)
       local pair = opts.line:sub(opts.col, opts.col + 1)
       return vim.tbl_contains({ '()', '[]', '{}' }, pair)
-    end)
+    end),
   Rule('( ',' )')
         :with_pair(function() return false end)
         :with_move(function() return true end)
