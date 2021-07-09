@@ -5,7 +5,7 @@ This page contains custom rules, that can be added to your neovim config using `
 | Before | Insert  |  After   |
 |--------|---------|----------|
 | `(\|)` | `space` | `( \| )` |
-| `( \| )` | `\|` | `(  )\|` |
+| `( \| )` | `)` | `(  )\|` |
 
 
 ```lua
