@@ -10,7 +10,7 @@ npairs.add_rules(require('nvim-autopairs.rules.endwise-lua'))
 npairs.add_rules(require('nvim-autopairs.rules.endwise-ruby'))
 ``` 
 
-## create a new endwise rule.
+## Create a new endwise rule.
 I don't have time to add rule for all language.
 You can create your rule and make a PR.
 Thank
