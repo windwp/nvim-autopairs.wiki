@@ -1,16 +1,16 @@
-# Endwise (experiment)
+## Endwise (experiment)
 
 ** warning** use endwise base on treesitter is not always correct.
 treesitter group all error node with parent node so we can't find
 a perfect solution for this.
 
-# Endwise rule predefined by user
+## List rule predefined by user
 ```lua
 npairs.add_rules(require('nvim-autopairs.rules.endwise-lua'))
 npairs.add_rules(require('nvim-autopairs.rules.endwise-ruby'))
 ``` 
 
-
+## create a new endwise rule.
 I don't have time to add rule for all language.
 You can create your rule and make a PR.
 Thank
