@@ -15,8 +15,8 @@ I don't have time to add rule for all language.
 You can create your rule and make a PR.
 Thank
 
-read docs in readme.md about rules first.
-and install TSPlayground
+read docs on readme.md about rules first.
+then install TSPlayground
 
 ``` lua
 local npairs = require('nvim-autopairs')
