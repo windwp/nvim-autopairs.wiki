@@ -41,7 +41,7 @@ local cond = require('nvim-autopairs.conds')
 | not_before_regex_check(regex,length) | check character before with lua regex |
 | not_after_regex_check(regex,length)  | check character after with lua regex  |
 | not_inside_quote()                   | check is inside a quote               |
-
+| not_filetypes({table})               | check filetype is not inside table    |
 ### TreeSitter Condition
 ```lua
 local ts_conds = require('nvim-autopairs.ts-conds')
