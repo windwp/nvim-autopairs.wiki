@@ -96,3 +96,15 @@ npairs.add_rules {
         :end_wise(function() return true end),
 }
 ```
+
+## arrow key on javascript
+
+| Before | Insert  |  After   |
+|--------|---------|----------|
+| `(item)=` | `>` | `(item)=> { }` |
+
+```lua
+    Rule('%(.*%)%s*%=>$', ' {  }', { 'typescript', 'typescriptreact', 'javascript' })
+        :use_regex(true)
+        :set_end_pair_length(2),
+```
