@@ -11,7 +11,7 @@
 | use_key('<key>')                      | change trigger key                                        |
 | replace_endpair(func)                 | change a map pair with function                           |
 | set_end_pair_length(number)           | help to move a cursor to a middle of the end pair         | 
-|                                       | when you use a replace_endpair with key <left> <Plug>     |
+|                                       | when you use a replace_endpair with key `<left> <Plug>`   |
 | end_wise(cond)                        | expand pair only on enter key                             |
 
 #### replace_endpair
