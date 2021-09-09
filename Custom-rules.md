@@ -108,3 +108,40 @@ npairs.add_rules {
         :use_regex(true)
         :set_end_pair_length(2),
 ```
+## auto addspace on =
+| Before | Insert  |  After   |
+|--------|---------|----------|
+| `local data` | `=` | `local data = ` |
+| `local data = ` | `=` | `local data ==` |
+
+```lua
+    Rule('=', '')
+        :with_pair(cond.not_inside_quote())
+        :with_pair(function(opts)
+            local last_char = opts.line:sub(#opts.line)
+            if last_char:match("[%w%=%s]")  then
+                return true
+            end
+            return false
+        end)
+        :replace_endpair(function(opts)
+            local last_char = opts.line:sub(#opts.line -1)
+            if last_char:match("%w$") then
+                return '<bs> = '
+            end
+            if last_char:match("%=$") then
+                return ' '
+            end
+            if last_char:match("=") then
+                return '<bs><bs>= '
+            end
+            return ''
+        end)
+        :set_end_pair_length(0)
+        :with_del(cond.none())
+        :with_move(cond.none())
+
+
+
+```
+
