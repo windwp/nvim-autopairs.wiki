@@ -6,6 +6,7 @@ a perfect solution for this.
 
 ## List rule predefined by user
 ```lua
+npairs.add_rules(require('nvim-autopairs.rules.endwise-elixir'))
 npairs.add_rules(require('nvim-autopairs.rules.endwise-lua'))
 npairs.add_rules(require('nvim-autopairs.rules.endwise-ruby'))
 ```
