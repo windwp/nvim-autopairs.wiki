@@ -12,6 +12,7 @@
 | replace_endpair(func)                 | change a map pair with function                           |
 | set_end_pair_length(number)           | help to move a cursor to a middle of the end pair         | 
 |                                       | when you use a replace_endpair with key `<left> <Plug>`   |
+| replace_map_cr(func)                  | change a map on cr key with with function                 |
 | end_wise(cond)                        | expand pair only on enter key                             |
 
 #### replace_endpair
@@ -44,6 +45,11 @@ local cond = require('nvim-autopairs.conds')
 | not_after_regex_check(regex,length)  | check character after with lua regex  |
 | not_inside_quote()                   | check is inside a quote               |
 | not_filetypes({table})               | check filetype is not inside table    |
+
+* cond.not_filetypes should be use by add minus on filetype when you declare rule.
+ Rule("a","a","-vim") because it is complete remove that rule on buffer.
+
+
 ### TreeSitter Condition
 ```lua
 local ts_conds = require('nvim-autopairs.ts-conds')
