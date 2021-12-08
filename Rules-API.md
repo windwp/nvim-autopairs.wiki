@@ -1,3 +1,13 @@
+
+## Define rule with a pairs
+
+Rule(begin_pair, end_pair, filetypes)
+
+- You can use string or a table(array) on file type
+  `Rule("(",")", "markdown")` ,`Rule("(",")", {"markdown","vim"})`
+- If you add minus "-" before file type mean that rule is not working on that file type.
+  `Rule("a","a","-vim")`
+
 ## Rules
 
 | function                              | usage                                                     |
@@ -24,27 +34,27 @@
   -- it is a short version of this
   Rule("(","")
     :use_key("<c-h>")
-    :with_pair(cond.after_text_check(")")) -- check text after cursor is )
+    :with_pair(cond.after_text(")")) -- check text after cursor is )
     :replace_endpair(function() return "<bs><del>" end)
 ```
 ### Condition
 ```lua
 local cond = require('nvim-autopairs.conds')
 ```
-| function                             | Usage                                 |
-|--------------------------------------|---------------------------------------|
-| none()                               | always wrong                          |
-| done()                               | always correct                        |
-| before_text_check                    | check character before                |
-| after_text_check                     | check character after                 |
-| before_regex_check                   | check character before with lua regex |
-| after_regex_check                    | check character after with lua regex  |
-| not_before_text_check(text)          | check character before                |
-| not_after_text_check(text)           | check character after                 |
-| not_before_regex_check(regex,length) | check character before with lua regex |
-| not_after_regex_check(regex,length)  | check character after with lua regex  |
-| not_inside_quote()                   | check is inside a quote               |
-| not_filetypes({table})               | check filetype is not inside table    |
+| function                       | Usage                                 |
+|--------------------------------|---------------------------------------|
+| none()                         | always wrong                          |
+| done()                         | always correct                        |
+| before_text(text)              | check character before                |
+| after_text(text)               | check character after                 |
+| before_regex(regex,length)     | check character before with lua regex |
+| after_regex(regex,length)      | check character after with lua regex  |
+| not_before_text(text)          | check character before                |
+| not_after_text(text)           | check character after                 |
+| not_before_regex(regex,length) | check character before with lua regex |
+| not_after_regex(regex,length)  | check character after with lua regex  |
+| not_inside_quote()             | check is inside a quote               |
+| not_filetypes({table})         | check filetype is not inside table    |
 
 * cond.not_filetypes should be use by add minus on filetype when you declare rule.
  Rule("a","a","-vim") because it is complete remove that rule on buffer.
