@@ -49,11 +49,12 @@ local cond = require('nvim-autopairs.conds')
 | after_text(text)               | check character after                 |
 | before_regex(regex,length)     | check character before with lua regex |
 | after_regex(regex,length)      | check character after with lua regex  |
+| inside_quote                   | check is inside a quote               |
 | not_before_text(text)          | check character before                |
 | not_after_text(text)           | check character after                 |
 | not_before_regex(regex,length) | check character before with lua regex |
 | not_after_regex(regex,length)  | check character after with lua regex  |
-| not_inside_quote()             | check is inside a quote               |
+| not_inside_quote()             | check is not inside a quote           |
 | not_filetypes({table})         | check filetype is not inside table    |
 
 * cond.not_filetypes should be use by add minus on filetype when you declare rule.
