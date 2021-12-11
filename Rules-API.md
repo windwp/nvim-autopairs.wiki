@@ -49,7 +49,6 @@ local cond = require('nvim-autopairs.conds')
 | after_text(text)               | check character after                 |
 | before_regex(regex,length)     | check character before with lua regex |
 | after_regex(regex,length)      | check character after with lua regex  |
-| inside_quote                   | check is inside a quote               |
 | not_before_text(text)          | check character before                |
 | not_after_text(text)           | check character after                 |
 | not_before_regex(regex,length) | check character before with lua regex |
