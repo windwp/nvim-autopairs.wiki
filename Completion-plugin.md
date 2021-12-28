@@ -48,7 +48,7 @@ remap('i' , '<CR>','v:lua.MUtils.completion_confirm()', {expr = true , noremap =
 </details>
 
 <details>
-<summary><b>completion nvim</b></summary>
+<summary><b>COC </b></summary>
 coc-nvim
 
 ```lua
@@ -61,7 +61,7 @@ _G.MUtils= {}
 
 MUtils.completion_confirm=function()
   if vim.fn.pumvisible() ~= 0  then
-    vim.fn["coc#_select_confirm"]()
+    return vim.fn["coc#_select_confirm"]()
   else
     return npairs.autopairs_cr()
   end
