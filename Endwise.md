@@ -3,7 +3,7 @@ https://github.com/RRethy/nvim-treesitter-endwise
 
 
 
-** (deprecation)**.
+# Deprecation
 
 ## Endwise  
 **warning** use endwise base on treesitter is not always correct.
