@@ -1,11 +1,12 @@
 
+
+you can use
 https://github.com/RRethy/nvim-treesitter-endwise
 
 
 
-# Deprecation
+## Endwise  ( Deprecation ).
 
-## Endwise  
 **warning** use endwise base on treesitter is not always correct.
 treesitter group all error node with parent node so we can't find
 a perfect solution for this.
