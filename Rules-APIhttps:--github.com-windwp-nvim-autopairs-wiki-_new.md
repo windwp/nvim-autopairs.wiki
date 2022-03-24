@@ -54,8 +54,9 @@ local cond = require('nvim-autopairs.conds')
 | not_before_regex(regex,length) | check character before with lua regex |
 | not_after_regex(regex,length)  | check character after with lua regex  |
 | not_inside_quote()             | check is not inside a quote           |
+| is_inside_quote()              | check is  inside a quote              |
 | not_filetypes({table})         | check filetype is not inside table    |
-
+| is_bracket_in_quote()          | check the next char is quote and cursor is inside quote          |
 * cond.not_filetypes should be use by add minus on filetype when you declare rule.
  Rule("a","a","-vim") because it is complete remove that rule on buffer.
 
