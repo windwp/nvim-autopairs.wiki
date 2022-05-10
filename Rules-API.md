@@ -258,9 +258,8 @@ Rule("(", "")
 When completing the ending part of a pair, the cursor necessarily moves backward
 so that is in between the opening part and the closing part. In order to do
 this, the `Rule` must know the length of the ending part, which by default is
-trivially determined. However, if for some reason you would like to override
-where the cursor is placed after completion, you can explicitly setting the
-ending part with this method.
+trivially determined. However, if you would like to override where the cursor is placed
+after completion, i.e. using `replace_endpair`, you can explicitly set the ending part length with this method.
 
 ### `replace_map_cr(func)`
 
