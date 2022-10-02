@@ -12,31 +12,28 @@ This page contains custom rules, that can be added to your neovim config using `
 local npairs = require'nvim-autopairs'
 local Rule   = require'nvim-autopairs.rule'
 
+local brackets = { { '(', ')' }, { '[', ']' }, { '{', '}' } }
 npairs.add_rules {
   Rule(' ', ' ')
     :with_pair(function (opts)
       local pair = opts.line:sub(opts.col - 1, opts.col)
-      return vim.tbl_contains({ '()', '[]', '{}' }, pair)
-    end),
-  Rule('( ', ' )')
-      :with_pair(function() return false end)
-      :with_move(function(opts)
-          return opts.prev_char:match('.%)') ~= nil
-      end)
-      :use_key(')'),
-  Rule('{ ', ' }')
-      :with_pair(function() return false end)
-      :with_move(function(opts)
-          return opts.prev_char:match('.%}') ~= nil
-      end)
-      :use_key('}'),
-  Rule('[ ', ' ]')
-      :with_pair(function() return false end)
-      :with_move(function(opts)
-          return opts.prev_char:match('.%]') ~= nil
-      end)
-      :use_key(']')
+      return vim.tbl_contains({
+        brackets[1][1]..brackets[1][2],
+        brackets[2][1]..brackets[2][2],
+        brackets[3][1]..brackets[3][2],
+      }, pair)
+    end)
 }
+for _,bracket in pairs(brackets) do
+  npairs.add_rules {
+    Rule(bracket[1]..' ', ' '..bracket[2])
+      :with_pair(function() return false end)
+      :with_move(function(opts)
+        return opts.prev_char:match('.%'..bracket[2]) ~= nil
+      end)
+      :use_key(bracket[2])
+  }
+end
 ```
 
 ### Alternative version
@@ -46,38 +43,37 @@ local npairs = require'nvim-autopairs'
 local Rule = require'nvim-autopairs.rule'
 local cond = require'nvim-autopairs.conds'
 
+local brackets = { { '(', ')' }, { '[', ']' }, { '{', '}' } }
 npairs.add_rules {
   Rule(' ', ' ')
     :with_pair(function(opts)
       local pair = opts.line:sub(opts.col -1, opts.col)
-      return vim.tbl_contains({ '()', '{}', '[]' }, pair)
+      return vim.tbl_contains({
+        brackets[1][1]..brackets[1][2],
+        brackets[2][1]..brackets[2][2],
+        brackets[3][1]..brackets[3][2]
+      }, pair)
     end)
     :with_move(cond.none())
     :with_cr(cond.none())
     :with_del(function(opts)
       local col = vim.api.nvim_win_get_cursor(0)[2]
       local context = opts.line:sub(col - 1, col + 2)
-      return vim.tbl_contains({ '(  )', '{  }', '[  ]' }, context)
-    end),
-  Rule('', ' )')
-    :with_pair(cond.none())
-    :with_move(function(opts) return opts.char == ')' end)
-    :with_cr(cond.none())
-    :with_del(cond.none())
-    :use_key(')'),
-  Rule('', ' }')
-    :with_pair(cond.none())
-    :with_move(function(opts) return opts.char == '}' end)
-    :with_cr(cond.none())
-    :with_del(cond.none())
-    :use_key('}'),
-  Rule('', ' ]')
-    :with_pair(cond.none())
-    :with_move(function(opts) return opts.char == ']' end)
-    :with_cr(cond.none())
-    :with_del(cond.none())
-    :use_key(']'),
+      return vim.tbl_contains({
+        brackets[1][1]..'  '..brackets[1][2],
+        brackets[2][1]..'  '..brackets[2][2],
+        brackets[3][1]..'  '..brackets[3][2]
+      }, context)
+    end)
 }
+for _,bracket in pairs(brackets) do
+  Rule('', ' '..bracket[2])
+    :with_pair(cond.none())
+    :with_move(function(opts) return opts.char == bracket[2] end)
+    :with_cr(cond.none())
+    :with_del(cond.none())
+    :use_key(bracket[2])
+end
 ```
 
 ## Expand pair only on enter key
@@ -85,16 +81,12 @@ npairs.add_rules {
 ```lua
 npairs.clear_rules()
 
-npairs.add_rules {
-    Rule('{', '}')
-        :end_wise(function() return true end),
-
-    Rule('(', ')')
-        :end_wise(function() return true end),
-
-    Rule('[', ']')
-        :end_wise(function() return true end),
-}
+for _,bracket in pairs { { '(', ')' }, { '[', ']' }, { '{', '}' } } do
+  npairs.add_rules {
+    Rule(bracket[1], bracket[2])
+      :end_wise(function() return true end)
+  }
+end
 ```
 
 ## arrow key on javascript
