@@ -206,12 +206,13 @@ autopairs.remove_rule('(')
 autopairs.remove_rule('{')
 autopairs.remove_rule('[')
 
-autopairs.add_rule(
-  Rule("[%(%{%[]", "")
+autopairs.add_rule(Rule("[%(%{%[]", "")
   :use_regex(true)
   :replace_endpair(function(opts)
     return get_closing_for_line(opts.line)
   end)
-  :end_wise()
-)
+  :end_wise(function(opts)
+    -- Do not endwise if there is no closing
+    return get_closing_for_line(opts.line) ~= ""
+  end))
 ```
