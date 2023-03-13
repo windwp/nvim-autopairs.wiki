@@ -80,4 +80,19 @@ end
 remap('i' , '<CR>','v:lua.MUtils.completion_confirm()', {expr = true , noremap = true})
 
 ```
+
+Or use this in vimscript:
+
+```vim
+inoremap <silent><expr> <cr> coc#pum#visible() ? coc#pum#confirm() :
+  \ "\<C-g>u\<c-r>=v:lua.require'nvim-autopairs'.autopairs_cr()\<CR>"
+```
+
+Explanation:
+
+If coc pum is visible, confirm it, or else:
+
+- Break undo sequence
+- Input Expression register `i_CTRL-R_=`
+- Execute lua function `v:lua-call`
 </details>
