@@ -123,7 +123,7 @@ _first_ predicate to return non-nil is used as the condition result. Specifying
 ### `with_move(cond)`
 
 If `cond` is true, the cursor is simply moved right when typing the ending part
-of the pair and the next character is also the ending part, e.g. `|" -> "|` when
+of the pair and the next character is also the ending part, e.g. `foo|"` => `foo"|` when
 typing `"`. If `cond` returns false, the ending part is inserted as normal
 instead.
 
