@@ -114,8 +114,8 @@ The predicate functions will receive an `opts` table with the following fields:
 - `text` the current line, with typed char inserted
 - `line` the current line, before substitutions
 - `char` the typed char
-- `prev_char` the char just before cursor
-- `next_char` the char just after cursor
+- `prev_char` the text just before cursor (with length `== #rule.start_pair`)
+- `next_char` the text just after cursor (with length `== #rule.start_pair` if rule is not regex, else end of line)
 
 A `Rule` may have more than one predicate defined for a given event, and the
 order that they are defined will be the order that they are checked. However,
