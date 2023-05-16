@@ -106,6 +106,17 @@ takes place. There are no predicates if you don't define any, and so any events
 without predicates behave as if they had a single predicate that always returns
 true.
 
+The predicate functions will receive an `opts` table with the following fields:
+- `rule` the `Rule` object
+- `bufnr` the buffer number
+- `col` the current column (1-indexed)
+- `ts_node` the current treesitter node (if treesitter is enabled)
+- `text` the current line, with typed char inserted
+- `line` the current line, before substitutions
+- `char` the typed char
+- `prev_char` the char just before cursor
+- `next_char` the char just after cursor
+
 A `Rule` may have more than one predicate defined for a given event, and the
 order that they are defined will be the order that they are checked. However,
 the **first** non-`nil` value returned by a predicate is used and the remaining
@@ -114,22 +125,22 @@ earlier have priority over predicates defined later.
 
 ### `with_pair(cond, pos)`
 
-After typing the opening part, `cond` will fire and the ending part will only be
-added if `cond` returned true. `with_pair` may be called more than once, and by
+After typing the opening part, the ending part will only be
+added if `cond(opts)` returned true. `with_pair` may be called more than once, and by
 default, each predicate is appended to a list. When the "pair" event fires, the
 _first_ predicate to return non-nil is used as the condition result. Specifying
 `pos` allows explicit control over the order of the predicates.
 
 ### `with_move(cond)`
 
-If `cond` is true, the cursor is simply moved right when typing the ending part
+If `cond(opts)` is true, the cursor is simply moved right when typing the ending part
 of the pair and the next character is also the ending part, e.g. `foo|"` => `foo"|` when
-typing `"`. If `cond` returns false, the ending part is inserted as normal
+typing `"`. If `cond(opts)` returns false, the ending part is inserted as normal
 instead.
 
 ### `with_cr(cond)`
 
-If `cond` is true, then move the ending part of the pair to a new line below the
+If `cond(opts)` is true, then move the ending part of the pair to a new line below the
 cursor after pressing `<CR>` while the cursor is between the pair (think curly
 braces opening a block). Otherwise `<CR>` behaves as normal. For example:
 
@@ -143,7 +154,7 @@ Typing `<CR>` produces the following when `cond` is true:
 
 ### `with_del(cond)`
 
-If `cond` is true, when the cursor is between the pair, pressing `<BS>` to
+If `cond(opts)` is true, when the cursor is between the pair, pressing `<BS>` to
 delete the opening part of the pair will delete the ending part as well.
 
 ## The `use_*` methods
