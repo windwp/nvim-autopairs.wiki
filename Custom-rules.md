@@ -216,3 +216,26 @@ autopairs.add_rule(Rule("[%(%{%[]", "")
     return get_closing_for_line(opts.line) ~= ""
   end))
 ```
+##  dynamic add pair text after start.
+| Before | Insert  |  After   |
+|--------|---------|----------|
+| `\startmove` | `space` | `\stopmove ` |
+
+
+```lua
+
+pairs.add_rules({
+    Rule("\\start(%w*) $", "tex")
+        :replace_endpair(function(opts)
+            local beforeText = string.sub(opts.line, 0, opts.col)
+            local _, _, match = beforeText:find("\\start(%w*)")
+            if match and #match > 0 then
+                return " \\stop" .. match
+            end
+            return ''
+        end)
+        :with_move(cond.none())
+        :use_key("<space>")
+        :use_regex(true)
+})
+```
