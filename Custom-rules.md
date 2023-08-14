@@ -29,7 +29,7 @@ npairs.add_rules {
     end)
     :with_move(cond.none())
     :with_cr(cond.none())
-    -- We only want to delete the pair of spaces the cursor is as such: ( | )
+    -- We only want to delete the pair of spaces when the cursor is as such: ( | )
     :with_del(function(opts)
       local col = vim.api.nvim_win_get_cursor(0)[2]
       local context = opts.line:sub(col - 1, col + 2)
