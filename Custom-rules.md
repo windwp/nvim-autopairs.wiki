@@ -10,7 +10,8 @@ This page contains custom rules, that can be added to your neovim config using `
 
 ```lua
 local npairs = require'nvim-autopairs'
-local Rule   = require'nvim-autopairs.rule'
+local Rule = require'nvim-autopairs.rule'
+local cond = require 'nvim-autopairs.conds'
 
 local brackets = { { '(', ')' }, { '[', ']' }, { '{', '}' } }
 npairs.add_rules {
