@@ -33,9 +33,6 @@ npairs.add_rules {
     :with_del(function(opts)
       local col = vim.api.nvim_win_get_cursor(0)[2]
       local context = opts.line:sub(col - 1, col + 2)
-      print(col)
-      print(opts.line)
-      print(context)
       return vim.tbl_contains({
         brackets[1][1] .. '  ' .. brackets[1][2],
         brackets[2][1] .. '  ' .. brackets[2][2],
