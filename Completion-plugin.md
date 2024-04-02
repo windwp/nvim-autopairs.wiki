@@ -122,8 +122,8 @@ remap('i' , '<CR>','v:lua.MUtils.completion_confirm()', {expr = true , noremap =
 Or use this in vimscript:
 
 ```vim
-inoremap <silent><expr> <cr> coc#pum#visible() ? coc#pum#confirm() :
-  \ "\<C-g>u\<c-r>=v:lua.require'nvim-autopairs'.autopairs_cr()\<CR>"
+inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm() :
+	\ "\<C-g>u\<C-r>=execute(feedkeys(v:lua.require('nvim-autopairs').autopairs_cr(),"in"))\<CR>"
 ```
 
 Explanation:
@@ -132,5 +132,6 @@ If coc pum is visible, confirm it, or else:
 
 - Break undo sequence
 - Input Expression register `i_CTRL-R_=`
-- Execute lua function `v:lua-call`
+- Type the result of the lua function `autopairs_cr()` (see `v:lua-call` and `feedkeys`)
+	- Note: `execute` prevents the return value of `feedkeys` from being inserted 
 </details>
