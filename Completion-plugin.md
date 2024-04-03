@@ -123,7 +123,7 @@ Or use this in vimscript:
 
 ```vim
 inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm() :
-	\ "\<C-g>u\<C-r>=execute(feedkeys(v:lua.require('nvim-autopairs').autopairs_cr(),"in"))\<CR>"
+	\ "\<CMD>call feedkeys(v:lua.require('nvim-autopairs').autopairs_cr(), 'in')\<CR>"
 ```
 
 Explanation:
