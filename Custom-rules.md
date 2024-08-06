@@ -259,7 +259,8 @@ npairs.add_rule(Rule('<', '>', {
   '-typescriptreact',
 }):with_pair(
   -- regex will make it so that it will auto-pair on
-  -- `a<` but not `a <`; the `:?:?` part makes it also
+  -- `a<` but not `a <`
+  -- The `:?:?` part makes it also
   -- work on Rust generics like `some_func::<T>()`
   cond.before_regex('%a+:?:?$', 3)
 ):with_move(function(opts)
