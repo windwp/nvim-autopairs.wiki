@@ -267,3 +267,22 @@ npairs.add_rule(Rule('<', '>', {
   return opts.char == '>'
 end))
 ```
+
+## auto center the current line when inserting enter inside curly brackets
+
+Use [LZDQ/nvim-autocenter](https://github.com/LZDQ/nvim-autocenter), or use the following lua script:
+
+```lua
+require("nvim-autopairs").get_rule("{"):replace_map_cr(function()
+	local res = '<c-g>u<CR><CMD>normal! ====<CR><up><end><CR>'
+	local line = vim.fn.winline()
+	local height = vim.api.nvim_win_get_height(0)
+	-- Check if current line is within [1/3, 2/3] of the screen height.
+	-- If not, center the current line.
+	if line < height / 3 or height * 2 / 3 < line then
+		-- Here, 'x' is a placeholder to make sure the indentation doesn't break.
+		res = res .. 'x<ESC>zzs'
+	end
+	return res
+end)
+```
