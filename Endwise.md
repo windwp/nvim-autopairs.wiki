@@ -1,9 +1,11 @@
 
 
 you can use
-https://github.com/RRethy/nvim-treesitter-endwise
+https://github.com/RRethy/nvim-treesitter-endwise (This is currently inactive with bug)
 
+You can consider using its fork for now
 
+https://github.com/brianhuster/nvim-treesitter-endwise
 
 ## Endwise  ( Deprecation ).
 
