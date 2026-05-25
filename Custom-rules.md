@@ -334,11 +334,18 @@ Extremely useful when editing neovim config
 ```lua
 local npairs = require'nvim-autopairs'
 local Rule = require("nvim-autopairs.rule")
+local cond = require("nvim-autopairs.conds")
 local ts_conds = require('nvim-autopairs.ts-conds')
 
 npairs.add_rules({
-  Rule("{", "},", "lua"):with_pair(ts_conds.is_ts_node({ "table_constructor" })),
-  Rule("'", "',", "lua"):with_pair(ts_conds.is_ts_node({ "table_constructor" })),
-  Rule('"', '",', "lua"):with_pair(ts_conds.is_ts_node({ "table_constructor" })),
+  Rule("{", "},", "lua")
+    :with_pair(cond.not_after_regex(","))
+    :with_pair(ts_conds.is_ts_node({ "table_constructor" })),
+  Rule("'", "',", "lua")
+    :with_pair(cond.not_after_regex(","))
+    :with_pair(ts_conds.is_ts_node({ "table_constructor" })),
+  Rule('"', '",', "lua")
+    :with_pair(cond.not_after_regex(","))
+    :with_pair(ts_conds.is_ts_node({ "table_constructor" })),
 })
 ```
